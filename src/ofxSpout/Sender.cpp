@@ -74,9 +74,13 @@ namespace ofxSpout {
 		}
 
 		try {
+			// Spout inverts by default, for OpenGL's bottom-up textures.
+			// openFrameworks' are already top row first, as DirectX wants
+			// them, except those it marks with bFlipTexture.
 			this->spoutSender->SendTexture(texture.getTextureData().textureID
 				, texture.getTextureData().textureTarget
-				, texture.getWidth(), texture.getHeight());
+				, texture.getWidth(), texture.getHeight()
+				, texture.getTextureData().bFlipTexture);
 			return true;
 		}
 		catch (const char * e) {
